@@ -1,0 +1,6 @@
+{
+  "name": "OUT OF SYNC",
+  "description": "How well do you really think alike? A cooperative two-player multiplayer party game where matching answers keep Wendy the worm above the water.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

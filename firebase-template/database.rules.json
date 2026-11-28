@@ -1,0 +1,21 @@
+{
+  "rules": {
+    "rooms": {
+      "$roomCode": {
+        "publicState": {
+          ".read": "auth != null && (data.child('players/p1/uid').val() == auth.uid || data.child('players/p2/uid').val() == auth.uid || !data.child('players/p2').exists())",
+          ".write": false
+        },
+        "privateAnswers": {
+          "$round": {
+            "$slot": {
+              ".read": "auth != null && root.child('rooms/' + $roomCode + '/publicState/players/' + $slot + '/uid').val() == auth.uid",
+              ".write": "auth != null && root.child('rooms/' + $roomCode + '/publicState/players/' + $slot + '/uid').val() == auth.uid && root.child('rooms/' + $roomCode + '/publicState/phase').val() == 'PLAYING' && root.child('rooms/' + $roomCode + '/publicState/currentRound').val() == ($round === '1' ? 1 : ($round === '2' ? 2 : 3)) && !data.exists()",
+              ".validate": "newData.child('submittedAt').val() == now && (newData.child('value').isString() || newData.child('value').hasChildren())"
+            }
+          }
+        }
+      }
+    }
+  }
+}
